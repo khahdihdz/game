@@ -39,7 +39,6 @@ Web menu tải game chạy trên GitHub Pages tại **https://khahdihdz.github.i
 }
 ```
 
-Game chơi trên trình duyệt dùng `"platform": "Web"`, `"type": "play"` và link trong `downloads` là link chơi ngay.
 
 ## Bật GitHub Pages (lần đầu)
 

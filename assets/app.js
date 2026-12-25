@@ -8,17 +8,15 @@ let games = [];
 let activeFilter = "Tất cả";
 
 function primaryDownload(g) { return (g.downloads || []).find((d) => d.primary) || (g.downloads || [])[0]; }
-function actionLabel(g) { return g.type === "play" ? "▶ Chơi ngay" : "⬇ Tải game"; }
+function actionLabel() { return "⬇ Tải game"; }
 
 function renderStats() {
-  const android = games.filter((g) => g.platform === "Android").length;
-  const web = games.filter((g) => g.platform === "Web").length;
   const links = games.reduce((n, g) => n + (g.downloads || []).length, 0);
+  const latest = games.map((g) => g.updatedAt).sort().pop();
   $("#stats").innerHTML = `
-    <div><b>${games.length}</b><span>game đã đăng</span></div>
-    <div><b>${android}</b><span>game Android APK</span></div>
-    <div><b>${web}</b><span>game chơi trên web</span></div>
-    <div><b>${links}</b><span>link tải / chơi</span></div>`;
+    <div><b>${games.length}</b><span>game Android đã đăng</span></div>
+    <div><b>${links}</b><span>link tải (chính + dự phòng)</span></div>
+    <div><b>${esc(fmtDate(latest))}</b><span>cập nhật gần nhất</span></div>`;
   const feat = games.find((g) => g.featured) || games[0];
   if (feat) {
     $("#heroCard").href = `#game/${feat.slug}`;
@@ -33,7 +31,7 @@ function renderStats() {
 }
 
 function filters() {
-  const set = ["Tất cả", "Android", "Web", "Việt hóa"];
+  const set = ["Tất cả", "Android", "Việt hóa"];
   for (const g of games) for (const c of g.categories || []) if (!set.includes(c)) set.push(c);
   return set;
 }
@@ -72,7 +70,7 @@ function cardHtml(g) {
       <p class="desc">${esc(g.description)}</p>
       <div class="tags">${(g.categories || []).map((c) => `<span class="tag">${esc(c)}</span>`).join("")}</div>
       <div class="card-actions">
-        ${dl ? `<a class="dl-btn ${g.type === "play" ? "play" : ""}" href="${esc(dl.url)}" target="_blank" rel="noopener">${actionLabel(g)}</a>` : ""}
+        ${dl ? `<a class="dl-btn" href="${esc(dl.url)}" target="_blank" rel="noopener">${actionLabel()}</a>` : ""}
         <a class="more-btn" href="#game/${esc(g.slug)}">Chi tiết</a>
       </div>
     </div>
@@ -99,13 +97,13 @@ async function copyText(text, msg) {
 function openDetail(g) {
   const downloads = (g.downloads || []).map((d) => `
     <a class="${d.primary ? "" : "backup"}" href="${esc(d.url)}" target="_blank" rel="noopener">
-      <span>${g.type === "play" ? "▶" : "⬇"} ${esc(d.label)}</span><small>${esc(d.host)} ↗</small>
+      <span>⬇ ${esc(d.label)}</span><small>${esc(d.host)} ↗</small>
     </a>`).join("");
   $("#detailContent").innerHTML = `
     <img class="detail-cover" src="${esc(g.cover)}" alt="${esc(g.title)}">
     <div class="detail-inner">
       <span class="badge ${g.platform === "Web" ? "web" : ""}">${esc(g.platform)}</span>
-      <span class="badge free">${g.type === "play" ? "Chơi trực tiếp" : "Tải APK"}</span>
+      <span class="badge free">Tải APK</span>
       <h2 id="detailTitle">${esc(g.title)}</h2>
       <p class="desc">${esc(g.description)}</p>
       ${(g.screenshots || []).length ? `<div class="shots">${g.screenshots.map((s) => `<img src="${esc(s)}" alt="Ảnh chụp màn hình ${esc(g.title)}" loading="lazy">`).join("")}</div>` : ""}
@@ -118,7 +116,7 @@ function openDetail(g) {
       </div>
       ${(g.features || []).length ? `<h3>Tính năng nổi bật</h3><ul class="features">${g.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
       <div class="download-box">
-        <h3>${g.type === "play" ? "Chơi game" : "Link tải game"}</h3>
+        <h3>Link tải game</h3>
         <div class="download-list">${downloads}</div>
         ${g.fileName ? `<p class="file-line">File: <code>${esc(g.fileName)}</code>${g.sizeBytes ? ` · ${Number(g.sizeBytes).toLocaleString("vi-VN")} byte` : ""}</p>` : ""}
         ${g.sha256 ? `<p class="file-line">SHA-256: <code>${esc(g.sha256)}</code><button type="button" class="copy-btn" id="copySha">Sao chép</button></p>` : ""}
@@ -142,7 +140,7 @@ function openDetail(g) {
 function closeDetail() {
   $("#detail").hidden = true;
   document.body.style.overflow = "";
-  document.title = "Lẩu Game Download — Tải game việt hóa & chơi game trên trình duyệt";
+  document.title = "Lẩu Game Download — Tải game Android việt hóa";
 }
 function route() {
   const m = location.hash.match(/^#game\/([\w-]+)$/);

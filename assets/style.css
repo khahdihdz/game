@@ -43,7 +43,11 @@ select,input[type=search]{background:var(--panel);color:var(--text);border:1px s
 .chips{display:flex;gap:9px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 16px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
 .chip.active{background:var(--red);border-color:var(--red);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,400px));gap:20px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:6px 0 4px}
+.trust div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.trust b{display:block;margin-bottom:5px}
+.trust span{color:var(--muted);font-size:14px}
 .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-3px);border-color:#3b4f7d}
 .card .cover{position:relative;display:block}
