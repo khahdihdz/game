@@ -81,7 +81,11 @@
       "installNote": "Tải APK về máy, cho phép cài ứng dụng từ trình duyệt hoặc trình quản lý file, rồi mở file để cài. Bản VI-MOD khác chữ ký với bản gốc nên cần gỡ bản gốc trước khi cài (dữ liệu của bản gốc có thể mất); cài đè lên bản VI-MOD v1/v2 thì giữ được dữ liệu chơi. Chỉ dành cho người chơi từ 18 tuổi trở lên.",
       "platform": "Android",
       "requirement": "Android 8.0+ · arm64",
-      "screenshots": [],
+      "screenshots": [
+        "assets/images/sex-with-femme-soule/shot-1.svg",
+        "assets/images/sex-with-femme-soule/shot-2.svg",
+        "assets/images/sex-with-femme-soule/shot-3.svg"
+      ],
       "sha256": "7adc64f88a42aa0729698245d96a767dfda8552ee268111e69c7ace3ad4c75c7",
       "size": "88 MB",
       "sizeBytes": 92554553,
