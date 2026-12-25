@@ -14,9 +14,9 @@ function renderStats() {
   const links = games.reduce((n, g) => n + (g.downloads || []).length, 0);
   const latest = games.map((g) => g.updatedAt).sort().pop();
   $("#stats").innerHTML = `
-    <div><b>${games.length}</b><span>game Android đã đăng</span></div>
-    <div><b>${links}</b><span>link tải (chính + dự phòng)</span></div>
-    <div><b>${esc(fmtDate(latest))}</b><span>cập nhật gần nhất</span></div>`;
+    <div><b>${games.length}</b><span>game đã đăng</span></div>
+    <div><b>${links}</b><span>link tải</span></div>
+    <div><b>${esc(fmtDate(latest))}</b><span>cập nhật mới nhất</span></div>`;
   const feat = games.find((g) => g.featured) || games[0];
   if (feat) {
     $("#heroCard").href = `#game/${feat.slug}`;

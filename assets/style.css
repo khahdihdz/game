@@ -111,13 +111,13 @@ footer a{color:#fda4af}
 @media(max-width:820px){
   .hero{grid-template-columns:1fr;padding:26px 0 22px;gap:22px}
   .eyebrow{font-size:14px;margin-bottom:6px}
-  h1{font-size:36px;margin-bottom:10px}
+  h1{font-size:33px;line-height:1.18;margin-bottom:10px}
   .lead{font-size:16px;margin-bottom:18px}
   .hero-actions{flex-wrap:nowrap;gap:10px}
   .hero-actions .btn{flex:1;padding:12px 8px;font-size:15px;white-space:nowrap}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
   .stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-  .stats div b{font-size:19px}
+  .stats div b{font-size:18px;white-space:nowrap}
   .stats div span{font-size:12px;line-height:1.35;display:block}
   .topbar nav a:not(.nav-cta){display:none}
   .shots{grid-template-columns:1fr}
