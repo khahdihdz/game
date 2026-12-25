@@ -166,6 +166,30 @@ $("#resetFilter").addEventListener("click", () => {
 });
 window.addEventListener("hashchange", route);
 
+
+// Popup xác nhận 18+ khi vào trang (ghi nhớ 30 ngày trên thiết bị)
+(function ageGate() {
+  const KEY = "lau-game-age-ok-until";
+  let okUntil = 0;
+  try { okUntil = Number(localStorage.getItem(KEY) || 0); } catch {}
+  if (Date.now() < okUntil) return;
+  const gate = $("#ageGate");
+  gate.hidden = false;
+  document.body.style.overflow = "hidden";
+  $("#ageYes").addEventListener("click", () => {
+    try { localStorage.setItem(KEY, String(Date.now() + 30 * 24 * 60 * 60 * 1000)); } catch {}
+    gate.hidden = true;
+    document.body.style.overflow = "";
+  });
+  $("#ageNo").addEventListener("click", () => {
+    $("#ageTitle").textContent = "Bạn chưa đủ tuổi truy cập";
+    $("#ageNote").textContent = "Trang này chỉ dành cho người từ 18 tuổi trở lên. Bạn hãy quay lại khi đã đủ 18 tuổi nhé.";
+    $("#ageYes").hidden = true;
+    $("#ageNo").textContent = "Đóng trang";
+    $("#ageNo").addEventListener("click", () => { location.href = "https://www.google.com"; }, { once: true });
+  }, { once: true });
+})();
+
 fetch("./data/games.json", { cache: "no-cache" })
   .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then((data) => {

@@ -146,3 +146,14 @@ footer a{color:#fda4af}
 
 /* Căn đều hai bên cho nội dung văn bản */
 .lead,.card p.desc,.hero-card p,.detail-inner .desc,.features li,.guide li,.guide .note,.trust span,.footer-desc,.footer-note,.empty p{text-align:justify;text-align-last:left;hyphens:auto}
+
+.age-gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;background:rgba(3,6,14,.86);backdrop-filter:blur(8px)}
+.age-gate[hidden]{display:none}
+.age-panel{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px 26px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.age-badge{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;border:3px solid var(--red);color:#fda4af;font-size:22px;font-weight:900;margin-bottom:14px}
+.age-panel h2{margin:0 0 10px}
+.age-panel p{color:var(--muted);margin:0 0 20px;text-align:justify;text-align-last:center}
+.age-panel p b{color:var(--text)}
+.age-actions{display:grid;gap:10px}
+.age-actions .btn{width:100%;padding:14px}
+.age-note{font-size:13px;margin:16px 0 0!important}

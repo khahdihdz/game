@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d48'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/style.css?v=20261225g">
+<link rel="stylesheet" href="./assets/style.css?v=20261225h">
 </head>
 <body>
 <header class="topbar">
@@ -103,7 +103,20 @@
   </article>
 </div>
 
+<div class="age-gate" id="ageGate" hidden>
+  <div class="age-panel" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+    <span class="age-badge">18+</span>
+    <h2 id="ageTitle">Xác nhận độ tuổi</h2>
+    <p>Trang này có đăng game dành cho người từ <b>18 tuổi trở lên</b>. Bạn hãy xác nhận độ tuổi trước khi vào xem và tải game.</p>
+    <div class="age-actions">
+      <button type="button" class="btn primary" id="ageYes">Tôi đã đủ 18 tuổi</button>
+      <button type="button" class="btn ghost" id="ageNo">Tôi chưa đủ 18 tuổi</button>
+    </div>
+    <p class="age-note" id="ageNote">Bấm “Tôi đã đủ 18 tuổi” để vào trang. Lựa chọn được ghi nhớ trên thiết bị này trong 30 ngày.</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" hidden></div>
-<script src="./assets/app.js?v=20261225g"></script>
+<script src="./assets/app.js?v=20261225h"></script>
 </body>
 </html>
