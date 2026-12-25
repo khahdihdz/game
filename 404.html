@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lẩu Game Download — Tải game việt hóa & chơi game trên trình duyệt</title>
+<meta name="description" content="Menu tải game việt hóa, game Android APK và game chơi trực tiếp trên trình duyệt. Mỗi bài đăng game đều có link tải chính và link dự phòng.">
+<link rel="canonical" href="https://khahdihdz.github.io/game/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lẩu Game Download">
+<meta property="og:description" content="Tải game việt hóa, game Android và chơi game trên trình duyệt.">
+<meta property="og:url" content="https://khahdihdz.github.io/game/">
+<meta property="og:image" content="https://play.laublog.cv/thumbnail/co-dau-giay-9.png?v=3">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d48'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="logo">L</span><span>Lẩu Game <b>Download</b></span></a>
+  <nav>
+    <a href="#menu">Menu game</a>
+    <a href="#huong-dan">Hướng dẫn cài</a>
+    <a class="nav-cta" href="https://github.com/khahdihdz/game" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">khahdihdz.github.io/game</p>
+      <h1>Tải game việt hóa,<br>chơi game ngay trên trình duyệt</h1>
+      <p class="lead">Mỗi bài đăng game đều có ảnh, thông tin phiên bản, dung lượng và <b>link tải ngay trong bài</b> — link chính kèm link dự phòng khi có.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#menu">Xem menu game</a>
+        <a class="btn ghost" href="#game/co-dau-giay-9">Game mới nhất</a>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <a class="hero-card" id="heroCard" href="#game/co-dau-giay-9" aria-label="Game nổi bật"></a>
+  </section>
+
+  <section id="menu" class="section">
+    <div class="section-head">
+      <div><h2>Menu game</h2><p id="resultCount">Đang tải danh sách game…</p></div>
+      <label class="sort">Sắp xếp
+        <select id="sortSelect">
+          <option value="newest">Mới cập nhật</option>
+          <option value="name">Tên A–Z</option>
+          <option value="featured">Nổi bật trước</option>
+        </select>
+      </label>
+    </div>
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Tìm game… ví dụ: co dau giay, cờ tỷ phú, jackal" autocomplete="off">
+      <div class="chips" id="filterChips" role="tablist"></div>
+    </div>
+    <div class="grid" id="gameGrid"></div>
+    <div class="empty" id="emptyState" hidden>
+      <h3>Không tìm thấy game phù hợp</h3>
+      <p>Thử xóa từ khóa hoặc chọn lại bộ lọc “Tất cả”.</p>
+      <button class="btn primary" id="resetFilter" type="button">Đặt lại bộ lọc</button>
+    </div>
+  </section>
+
+  <section id="huong-dan" class="section guide">
+    <h2>Hướng dẫn cài game Android (APK)</h2>
+    <ol>
+      <li>Mở bài đăng của game trong menu, bấm <b>Tải APK</b> (link chính) hoặc link dự phòng.</li>
+      <li>Khi Android hỏi, cho phép trình duyệt / trình quản lý file <b>cài ứng dụng không rõ nguồn gốc</b>.</li>
+      <li>Mở file <code>.apk</code> vừa tải và bấm <b>Cài đặt</b>. Bản mới cùng chữ ký sẽ cài đè và giữ dữ liệu chơi.</li>
+      <li>Nếu máy đang có bản gốc khác chữ ký, cần gỡ bản gốc trước — dữ liệu chơi của bản gốc có thể mất.</li>
+    </ol>
+    <p class="note">Mỗi bài đăng có ghi tên file, dung lượng và mã SHA-256 (khi có) để kiểm tra file tải về đúng bản.</p>
+  </section>
+</main>
+
+<footer>
+  <p><b>Lẩu Game Download</b> · <a href="https://khahdihdz.github.io/game/">khahdihdz.github.io/game</a></p>
+  <p>Đăng game mới: thêm một mục vào <a href="https://github.com/khahdihdz/game/edit/main/data/games.json" target="_blank" rel="noopener">data/games.json</a> trên GitHub — xem mẫu trong README của repo.</p>
+</footer>
+
+<div class="detail" id="detail" hidden>
+  <div class="detail-backdrop" data-close></div>
+  <article class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button class="close" type="button" data-close aria-label="Đóng">×</button>
+    <div id="detailContent"></div>
+  </article>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="./assets/app.js"></script>
+</body>
+</html>

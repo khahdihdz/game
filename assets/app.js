@@ -1,0 +1,179 @@
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+const fmtDate = (d) => { const [y,m,day] = String(d||"").split("-"); return day ? `${day}/${m}/${y}` : d; };
+
+let games = [];
+let activeFilter = "Tất cả";
+
+function primaryDownload(g) { return (g.downloads || []).find((d) => d.primary) || (g.downloads || [])[0]; }
+function actionLabel(g) { return g.type === "play" ? "▶ Chơi ngay" : "⬇ Tải game"; }
+
+function renderStats() {
+  const android = games.filter((g) => g.platform === "Android").length;
+  const web = games.filter((g) => g.platform === "Web").length;
+  const links = games.reduce((n, g) => n + (g.downloads || []).length, 0);
+  $("#stats").innerHTML = `
+    <div><b>${games.length}</b><span>game đã đăng</span></div>
+    <div><b>${android}</b><span>game Android APK</span></div>
+    <div><b>${web}</b><span>game chơi trên web</span></div>
+    <div><b>${links}</b><span>link tải / chơi</span></div>`;
+  const feat = games.find((g) => g.featured) || games[0];
+  if (feat) {
+    $("#heroCard").href = `#game/${feat.slug}`;
+    $("#heroCard").innerHTML = `
+      <img src="${esc(feat.cover)}" alt="${esc(feat.title)}" loading="eager">
+      <div class="hc-body">
+        <span class="badge ${feat.platform === "Web" ? "web" : ""}">${esc(feat.platform)} · ${esc(feat.version)}</span>
+        <h3>${esc(feat.title)}</h3>
+        <p>${esc(feat.description)}</p>
+      </div>`;
+  }
+}
+
+function filters() {
+  const set = ["Tất cả", "Android", "Web", "Việt hóa"];
+  for (const g of games) for (const c of g.categories || []) if (!set.includes(c)) set.push(c);
+  return set;
+}
+function renderChips() {
+  $("#filterChips").innerHTML = filters().map((f) =>
+    `<button type="button" class="chip ${f === activeFilter ? "active" : ""}" data-filter="${esc(f)}">${esc(f)}</button>`).join("");
+  document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+    activeFilter = b.dataset.filter; renderChips(); renderGrid();
+  }));
+}
+
+function visibleGames() {
+  const q = norm($("#searchInput").value.trim());
+  let list = games.filter((g) => {
+    const inFilter = activeFilter === "Tất cả" || g.platform === activeFilter || (g.categories || []).includes(activeFilter);
+    const hay = norm([g.title, g.platform, g.version, ...(g.categories || []), g.description].join(" "));
+    return inFilter && (!q || q.split(/\s+/).every((w) => hay.includes(w)));
+  });
+  const sort = $("#sortSelect").value;
+  if (sort === "name") list.sort((a, b) => a.title.localeCompare(b.title, "vi"));
+  else if (sort === "featured") list.sort((a, b) => (b.featured - a.featured) || String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  else list.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  return list;
+}
+
+function cardHtml(g) {
+  const dl = primaryDownload(g);
+  return `<article class="card">
+    <a class="cover" href="#game/${esc(g.slug)}">
+      <img src="${esc(g.cover)}" alt="${esc(g.title)}" loading="lazy">
+      <span class="badge ${g.platform === "Web" ? "web" : ""}">${esc(g.platform)}</span>
+    </a>
+    <div class="card-body">
+      <h3><a href="#game/${esc(g.slug)}">${esc(g.title)}</a></h3>
+      <div class="meta"><span>Phiên bản ${esc(g.version)}</span><span>·</span><span>${esc(g.size)}</span><span>·</span><span>Cập nhật ${esc(fmtDate(g.updatedAt))}</span></div>
+      <p class="desc">${esc(g.description)}</p>
+      <div class="tags">${(g.categories || []).map((c) => `<span class="tag">${esc(c)}</span>`).join("")}</div>
+      <div class="card-actions">
+        ${dl ? `<a class="dl-btn ${g.type === "play" ? "play" : ""}" href="${esc(dl.url)}" target="_blank" rel="noopener">${actionLabel(g)}</a>` : ""}
+        <a class="more-btn" href="#game/${esc(g.slug)}">Chi tiết</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderGrid() {
+  const list = visibleGames();
+  $("#gameGrid").innerHTML = list.map(cardHtml).join("");
+  $("#emptyState").hidden = list.length > 0;
+  $("#resultCount").textContent = `Hiển thị ${list.length}/${games.length} game` +
+    (activeFilter !== "Tất cả" ? ` · lọc: ${activeFilter}` : "");
+}
+
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(t._timer); t._timer = setTimeout(() => { t.hidden = true; }, 2200);
+}
+async function copyText(text, msg) {
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch { toast("Không sao chép được, bạn hãy sao chép thủ công nhé"); }
+}
+
+function openDetail(g) {
+  const downloads = (g.downloads || []).map((d) => `
+    <a class="${d.primary ? "" : "backup"}" href="${esc(d.url)}" target="_blank" rel="noopener">
+      <span>${g.type === "play" ? "▶" : "⬇"} ${esc(d.label)}</span><small>${esc(d.host)} ↗</small>
+    </a>`).join("");
+  $("#detailContent").innerHTML = `
+    <img class="detail-cover" src="${esc(g.cover)}" alt="${esc(g.title)}">
+    <div class="detail-inner">
+      <span class="badge ${g.platform === "Web" ? "web" : ""}">${esc(g.platform)}</span>
+      <span class="badge free">${g.type === "play" ? "Chơi trực tiếp" : "Tải APK"}</span>
+      <h2 id="detailTitle">${esc(g.title)}</h2>
+      <p class="desc">${esc(g.description)}</p>
+      ${(g.screenshots || []).length ? `<div class="shots">${g.screenshots.map((s) => `<img src="${esc(s)}" alt="Ảnh chụp màn hình ${esc(g.title)}" loading="lazy">`).join("")}</div>` : ""}
+      <div class="info">
+        <div><span>Phiên bản</span><b>${esc(g.version)}</b></div>
+        <div><span>Dung lượng</span><b>${esc(g.size)}</b></div>
+        <div><span>Yêu cầu</span><b>${esc(g.requirement)}</b></div>
+        <div><span>Cập nhật</span><b>${esc(fmtDate(g.updatedAt))}</b></div>
+        <div><span>Thể loại</span><b>${esc((g.categories || []).join(", "))}</b></div>
+      </div>
+      ${(g.features || []).length ? `<h3>Tính năng nổi bật</h3><ul class="features">${g.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+      <div class="download-box">
+        <h3>${g.type === "play" ? "Chơi game" : "Link tải game"}</h3>
+        <div class="download-list">${downloads}</div>
+        ${g.fileName ? `<p class="file-line">File: <code>${esc(g.fileName)}</code>${g.sizeBytes ? ` · ${Number(g.sizeBytes).toLocaleString("vi-VN")} byte` : ""}</p>` : ""}
+        ${g.sha256 ? `<p class="file-line">SHA-256: <code>${esc(g.sha256)}</code><button type="button" class="copy-btn" id="copySha">Sao chép</button></p>` : ""}
+      </div>
+      ${g.installNote ? `<h3>Cách cài đặt</h3><p class="desc">${esc(g.installNote)}</p>` : ""}
+      <div class="detail-links">
+        <button type="button" class="btn" id="copyPostLink">Sao chép link bài đăng</button>
+        ${g.detailUrl ? `<a class="btn ghost" href="${esc(g.detailUrl)}" target="_blank" rel="noopener">Xem trên Lẩu Game ↗</a>` : ""}
+        <a class="btn ghost" href="#menu" data-close-link>← Về menu game</a>
+      </div>
+    </div>`;
+  $("#detail").hidden = false;
+  document.body.style.overflow = "hidden";
+  $(".detail-panel").scrollTop = 0;
+  document.title = `${g.title} — Lẩu Game Download`;
+  const copySha = $("#copySha");
+  if (copySha) copySha.addEventListener("click", () => copyText(g.sha256, "Đã sao chép SHA-256"));
+  $("#copyPostLink").addEventListener("click", () =>
+    copyText(`${location.origin}${location.pathname}#game/${g.slug}`, "Đã sao chép link bài đăng"));
+}
+function closeDetail() {
+  $("#detail").hidden = true;
+  document.body.style.overflow = "";
+  document.title = "Lẩu Game Download — Tải game việt hóa & chơi game trên trình duyệt";
+}
+function route() {
+  const m = location.hash.match(/^#game\/([\w-]+)$/);
+  if (m) {
+    const g = games.find((x) => x.slug === m[1]);
+    if (g) { openDetail(g); return; }
+  }
+  closeDetail();
+}
+
+document.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", () => {
+  history.pushState(null, "", location.pathname + location.search + "#menu"); route();
+}));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("#detail").hidden) {
+    history.pushState(null, "", location.pathname + location.search + "#menu"); route();
+  }
+});
+$("#searchInput").addEventListener("input", renderGrid);
+$("#sortSelect").addEventListener("change", renderGrid);
+$("#resetFilter").addEventListener("click", () => {
+  $("#searchInput").value = ""; activeFilter = "Tất cả"; renderChips(); renderGrid();
+});
+window.addEventListener("hashchange", route);
+
+fetch("./data/games.json", { cache: "no-cache" })
+  .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then((data) => {
+    games = data.games || [];
+    renderStats(); renderChips(); renderGrid(); route();
+  })
+  .catch(() => {
+    $("#resultCount").textContent = "Không tải được danh sách game. Hãy thử tải lại trang.";
+  });
