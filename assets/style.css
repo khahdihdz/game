@@ -122,5 +122,24 @@ footer a{color:#fda4af}
   .topbar nav a:not(.nav-cta){display:none}
   .shots{grid-template-columns:1fr}
   .detail-panel{inset:0;width:100vw;max-height:100dvh;border-radius:0;transform:none}
+  .section{padding:20px 0}
+  h2{font-size:24px}
+  .trust{grid-template-columns:1fr 1fr;gap:10px}
+  .trust div{padding:12px 14px}
+  .trust b{font-size:14.5px}
+  .trust span{font-size:13px}
+  .toolbar{gap:10px;margin:14px 0}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;padding:7px 14px}
+  .grid{gap:16px}
+  .card-body{padding:14px}
+  .guide{padding:20px 18px}
+  .guide ol{padding-left:20px}
+  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+  .shots img{flex:0 0 82%;scroll-snap-align:start}
+  .info{grid-template-columns:1fr 1fr}
+  .detail-inner{padding:16px 18px 0}
+  footer{padding:22px 18px 32px}
   .download-list a{flex-direction:column;align-items:flex-start;gap:2px}
 }
