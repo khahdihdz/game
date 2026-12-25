@@ -143,3 +143,6 @@ footer a{color:#fda4af}
   footer{padding:22px 18px 32px}
   .download-list a{flex-direction:column;align-items:flex-start;gap:2px}
 }
+
+/* Căn đều hai bên cho nội dung văn bản */
+.lead,.card p.desc,.hero-card p,.detail-inner .desc,.features li,.guide li,.guide .note,.trust span,.footer-desc,.footer-note,.empty p{text-align:justify;text-align-last:left;hyphens:auto}
