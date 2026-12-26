@@ -22,6 +22,7 @@ function renderStats() {
   const feat = [...games].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)) || games.indexOf(b)-games.indexOf(a))[0];
   if (feat) {
     $("#heroCard").href = `#game/${feat.slug}`;
+    const latestBtn = $("#latestBtn"); if (latestBtn) latestBtn.href = `#game/${feat.slug}`;
     $("#heroCard").innerHTML = `
       <img src="${esc(feat.cover)}" alt="${esc(feat.title)}" loading="eager">
       <div class="hc-body">

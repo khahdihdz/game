@@ -21,7 +21,7 @@
 <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/style.css?v=20261226b">
+<link rel="stylesheet" href="./assets/style.css?v=20261226c">
 </head>
 <body>
 <header class="topbar">
@@ -39,7 +39,7 @@
       <h1>Tải game Android việt hóa</h1>
       <p class="lead"><b>Link tải chính + dự phòng</b>, dung lượng và mã SHA-256 ghi rõ trong từng bài đăng.</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#game/co-dau-giay-9">⬇ Tải game mới nhất</a>
+        <a class="btn primary" id="latestBtn" href="#menu">⬇ Tải game mới nhất</a>
         <a class="btn ghost" href="#menu">Xem menu game</a>
       </div>
       <div class="stats" id="stats"></div>
@@ -66,7 +66,7 @@
       </label>
     </div>
     <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="Tìm game Android việt hóa… ví dụ: co dau giay" autocomplete="off">
+      <input id="searchInput" type="search" placeholder="Tìm game… ví dụ: co dau giay" autocomplete="off">
       <div class="chips" id="filterChips" role="tablist"></div>
     </div>
     <div class="grid" id="gameGrid"></div>
@@ -124,6 +124,6 @@
 </div>
 
 <div class="toast" id="toast" hidden></div>
-<script src="./assets/app.js?v=20261226b"></script>
+<script src="./assets/app.js?v=20261226c"></script>
 </body>
 </html>

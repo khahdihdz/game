@@ -185,3 +185,23 @@ footer a{color:#fda4af}
   .guide{font-size:14.5px}
   .footer-desc,.footer-note{font-size:13.5px}
 }
+
+/* Rà soát hiển thị điện thoại 2026-12-26 */
+.stats div{display:flex;flex-direction:column;justify-content:center}
+.trust{align-items:start}
+.trust b,.trust span{overflow-wrap:normal}
+.guide{margin-top:0}
+.footer-nav{gap:14px}
+@media(max-width:640px){
+  .stats div b{font-size:16px}
+  .stats div span{font-size:11.5px;white-space:nowrap}
+  .trust div{padding:11px 12px}
+  .card .cover img{aspect-ratio:16/8.2}
+  .meta{flex-wrap:nowrap;white-space:nowrap;font-size:12.5px;overflow:hidden}
+  .tags{min-height:24px}
+  .chips{-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+  .section{padding:16px 0}
+  .guide{padding:18px 16px 8px}
+  .footer-nav{flex-wrap:nowrap;font-size:13.5px;gap:12px}
+  footer{padding:20px 14px 24px}
+}
