@@ -155,7 +155,7 @@ function openDetail(g) {
       </div>
       ${g.installNote ? `<h3>Cách cài đặt</h3><p class="desc">${esc(g.installNote)}</p>` : ""}
       <div class="detail-links">
-        <button type="button" class="btn" id="copyPostLink">Sao chép link bài đăng</button>
+        <button type="button" class="btn" id="copyPostLink">Sao chép link chia sẻ</button>
         ${g.detailUrl ? `<a class="btn ghost" href="${esc(g.detailUrl)}" target="_blank" rel="noopener">Xem trên Lẩu Game ↗</a>` : ""}
         <a class="btn ghost" href="#menu" data-close-link>← Về menu game</a>
       </div>
@@ -167,7 +167,7 @@ function openDetail(g) {
   const copySha = $("#copySha");
   if (copySha) copySha.addEventListener("click", () => copyText(g.sha256, "Đã sao chép SHA-256"));
   $("#copyPostLink").addEventListener("click", () =>
-    copyText(`${location.origin}${location.pathname}#game/${g.slug}`, "Đã sao chép link bài đăng"));
+    copyText(`${location.origin}${location.pathname}game/${g.slug}/`, "Đã sao chép link chia sẻ bài đăng"));
 }
 function closeDetail() {
   $("#detail").hidden = true;
