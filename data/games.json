@@ -95,6 +95,48 @@
       "type": "download",
       "updatedAt": "2026-12-25",
       "version": "1.0 · VI-MOD v3"
+    },
+    {
+      "categories": [
+        "18+",
+        "Việt hóa",
+        "Menu MOD"
+      ],
+      "cover": "assets/images/pukey-goddess-rebuild/cover.svg",
+      "description": "Game 18+ đã việt hóa 1.444/1.444 chuỗi, kèm menu MOD tròn nhỏ kéo thả không che nội dung và không tự bật tính năng nào. Chỉ dành cho người chơi từ 18 tuổi trở lên.",
+      "downloads": [
+        {
+          "host": "Gofile",
+          "label": "Tải APK — Gofile",
+          "primary": true,
+          "url": "https://gofile.io/d/N4DyqBIf"
+        },
+        {
+          "host": "Pixeldrain",
+          "label": "Link dự phòng — Pixeldrain",
+          "url": "https://pixeldrain.com/u/GMPPvq9n"
+        }
+      ],
+      "featured": false,
+      "features": [
+        "Việt hóa 1.444/1.444 chuỗi",
+        "Xưng hô hệ thống/hướng dẫn dùng bạn, chỉ Femme ↔ người chơi giữ anh/em",
+        "Menu MOD tròn nhỏ kéo thả, không che nội dung và không tự bật tính năng nào",
+        "Cài đè lên bản VI-MOD v3 để giữ dữ liệu chơi"
+      ],
+      "fileName": "Pukey-Goddess-Rebuild-v1.0-VI-MOD-v4.apk",
+      "installNote": "Tải APK về máy, cho phép cài ứng dụng từ trình duyệt hoặc trình quản lý file, rồi mở file để cài. Yêu cầu Android 8.0+ (minSdk 26), chỉ arm64-v8a, package local.pukeygoddess.rebuild. Bản VI-MOD khác chữ ký với bản gốc nên cần gỡ bản gốc trước khi cài (dữ liệu của bản gốc có thể mất); cài đè lên bản VI-MOD v3 thì giữ được dữ liệu chơi. Chỉ dành cho người chơi từ 18 tuổi trở lên.",
+      "platform": "Android",
+      "requirement": "Android 8.0+ · arm64",
+      "screenshots": [],
+      "sha256": "c77c3e70e45e6c75f5a4643162b4fa45bf68c8be10ac6d3a944b21a1e00dcc11",
+      "size": "815 MB",
+      "sizeBytes": 854105210,
+      "slug": "pukey-goddess-rebuild",
+      "title": "Pukey Goddess Rebuild",
+      "type": "download",
+      "updatedAt": "2026-12-26",
+      "version": "1.0 · VI-MOD v4"
     }
   ],
   "site": {
