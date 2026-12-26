@@ -166,3 +166,22 @@ footer a{color:#fda4af}
 .page-btn.active{background:#e11d48;border-color:#e11d48;color:#fff}
 .page-btn:disabled{opacity:.4;cursor:default}
 @media(max-width:640px){.page-btn{min-width:38px;height:38px;padding:0 10px;border-radius:10px}}
+
+/* Tối ưu nội dung hiển thị 2026-12-26 */
+.new-badge{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;border-color:transparent}
+.cover-new{position:absolute;top:10px;right:10px}
+.hero-card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card p.desc{-webkit-line-clamp:2;min-height:44px}
+.card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:48px}
+.meta{font-size:13px;gap:6px}
+.section-head p{font-size:14.5px}
+@media(min-width:821px){.guide ol{columns:2;column-gap:36px}.guide li{break-inside:avoid}}
+@media(max-width:640px){
+  .hero-card .hc-body{padding:13px 15px}
+  .hero-card h3{font-size:18px}
+  .card h3{font-size:17px;min-height:0}
+  .card p.desc{min-height:0}
+  .trust span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .guide{font-size:14.5px}
+  .footer-desc,.footer-note{font-size:13.5px}
+}

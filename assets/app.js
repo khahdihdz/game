@@ -25,7 +25,7 @@ function renderStats() {
     $("#heroCard").innerHTML = `
       <img src="${esc(feat.cover)}" alt="${esc(feat.title)}" loading="eager">
       <div class="hc-body">
-        <span class="badge ${feat.platform === "Web" ? "web" : ""}">${esc(feat.platform)} · ${esc(feat.version)}</span>
+        <span class="badge new-badge">★ Bài mới nhất</span> <span class="badge">${esc(feat.platform)} · ${esc(feat.version)}</span>
         <h3>${esc(feat.title)}</h3>
         <p>${esc(feat.description)}</p>
       </div>`;
@@ -61,16 +61,19 @@ function visibleGames() {
 
 function cardHtml(g) {
   const dl = primaryDownload(g);
+  const newest = [...games].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)) || games.indexOf(b)-games.indexOf(a))[0];
+  const tags = (g.categories || []).slice(0, 3);
+  const moreTags = (g.categories || []).length - tags.length;
   return `<article class="card">
     <a class="cover" href="#game/${esc(g.slug)}">
       <img src="${esc(g.cover)}" alt="${esc(g.title)}" loading="lazy">
-      <span class="badge ${g.platform === "Web" ? "web" : ""}">${esc(g.platform)}</span>
+      <span class="badge">${esc(g.platform)}</span>${newest && g.slug === newest.slug ? '<span class="badge new-badge cover-new">★ Mới nhất</span>' : ""}
     </a>
     <div class="card-body">
       <h3><a href="#game/${esc(g.slug)}">${esc(g.title)}</a></h3>
-      <div class="meta"><span>Phiên bản ${esc(g.version)}</span><span>·</span><span>${esc(g.size)}</span><span>·</span><span>Cập nhật ${esc(fmtDate(g.updatedAt))}</span></div>
+      <div class="meta"><span>⬇ ${esc(g.size)}</span><span>·</span><span>${esc(g.version)}</span><span>·</span><span>🗓 ${esc(fmtDate(g.updatedAt))}</span></div>
       <p class="desc">${esc(g.description)}</p>
-      <div class="tags">${(g.categories || []).map((c) => `<span class="tag">${esc(c)}</span>`).join("")}</div>
+      <div class="tags">${tags.map((c) => `<span class="tag">${esc(c)}</span>`).join("")}${moreTags > 0 ? `<span class="tag">+${moreTags}</span>` : ""}</div>
       <div class="card-actions">
         ${dl ? `<a class="dl-btn" href="${esc(dl.url)}" target="_blank" rel="noopener">${actionLabel()}</a>` : ""}
         <a class="more-btn" href="#game/${esc(g.slug)}">Chi tiết</a>
