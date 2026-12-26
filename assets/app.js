@@ -6,6 +6,8 @@ const fmtDate = (d) => { const [y,m,day] = String(d||"").split("-"); return day 
 
 let games = [];
 let activeFilter = "Tất cả";
+let currentPage = 1;
+const PAGE_SIZE = 6;
 
 function primaryDownload(g) { return (g.downloads || []).find((d) => d.primary) || (g.downloads || [])[0]; }
 function actionLabel() { return "⬇ Tải game"; }
@@ -17,7 +19,7 @@ function renderStats() {
     <div><b>${games.length}</b><span>game đã đăng</span></div>
     <div><b>${links}</b><span>link tải</span></div>
     <div><b>${esc(fmtDate(latest))}</b><span>cập nhật mới nhất</span></div>`;
-  const feat = games.find((g) => g.featured) || games[0];
+  const feat = [...games].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)) || games.indexOf(b)-games.indexOf(a))[0];
   if (feat) {
     $("#heroCard").href = `#game/${feat.slug}`;
     $("#heroCard").innerHTML = `
@@ -39,7 +41,7 @@ function renderChips() {
   $("#filterChips").innerHTML = filters().map((f) =>
     `<button type="button" class="chip ${f === activeFilter ? "active" : ""}" data-filter="${esc(f)}">${esc(f)}</button>`).join("");
   document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
-    activeFilter = b.dataset.filter; renderChips(); renderGrid();
+    activeFilter = b.dataset.filter; currentPage = 1; renderChips(); renderGrid();
   }));
 }
 
@@ -53,7 +55,7 @@ function visibleGames() {
   const sort = $("#sortSelect").value;
   if (sort === "name") list.sort((a, b) => a.title.localeCompare(b.title, "vi"));
   else if (sort === "featured") list.sort((a, b) => (b.featured - a.featured) || String(b.updatedAt).localeCompare(String(a.updatedAt)));
-  else list.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  else list.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)) || games.indexOf(b) - games.indexOf(a));
   return list;
 }
 
@@ -79,10 +81,36 @@ function cardHtml(g) {
 
 function renderGrid() {
   const list = visibleGames();
-  $("#gameGrid").innerHTML = list.map(cardHtml).join("");
+  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if (currentPage > totalPages) currentPage = totalPages;
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageItems = list.slice(start, start + PAGE_SIZE);
+  $("#gameGrid").innerHTML = pageItems.map(cardHtml).join("");
   $("#emptyState").hidden = list.length > 0;
-  $("#resultCount").textContent = `Hiển thị ${list.length}/${games.length} game` +
-    (activeFilter !== "Tất cả" ? ` · lọc: ${activeFilter}` : "");
+  $("#resultCount").textContent = list.length
+    ? `Hiển thị ${start + 1}–${start + pageItems.length}/${list.length} game` +
+      (activeFilter !== "Tất cả" ? ` · lọc: ${activeFilter}` : "")
+    : `Hiển thị 0/${games.length} game`;
+  renderPagination(totalPages);
+}
+function renderPagination(totalPages) {
+  const nav = $("#pagination");
+  if (!nav) return;
+  if (totalPages <= 1) { nav.innerHTML = ""; nav.hidden = true; return; }
+  nav.hidden = false;
+  let html = `<button type="button" class="page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>‹ Trước</button>`;
+  for (let i = 1; i <= totalPages; i++) {
+    html += `<button type="button" class="page-btn ${i === currentPage ? "active" : ""}" data-page="${i}" ${i === currentPage ? 'aria-current="page"' : ""}>${i}</button>`;
+  }
+  html += `<button type="button" class="page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>Sau ›</button>`;
+  nav.innerHTML = html;
+  nav.querySelectorAll("[data-page]").forEach((b) => b.addEventListener("click", () => {
+    const page = Number(b.dataset.page);
+    if (page >= 1 && page <= totalPages && page !== currentPage) {
+      currentPage = page; renderGrid();
+      $("#menu").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }));
 }
 
 function toast(msg) {
@@ -159,10 +187,10 @@ document.addEventListener("keydown", (e) => {
     history.pushState(null, "", location.pathname + location.search + "#menu"); route();
   }
 });
-$("#searchInput").addEventListener("input", renderGrid);
-$("#sortSelect").addEventListener("change", renderGrid);
+$("#searchInput").addEventListener("input", () => { currentPage = 1; renderGrid(); });
+$("#sortSelect").addEventListener("change", () => { currentPage = 1; renderGrid(); });
 $("#resetFilter").addEventListener("click", () => {
-  $("#searchInput").value = ""; activeFilter = "Tất cả"; renderChips(); renderGrid();
+  $("#searchInput").value = ""; activeFilter = "Tất cả"; currentPage = 1; renderChips(); renderGrid();
 });
 window.addEventListener("hashchange", route);
 
