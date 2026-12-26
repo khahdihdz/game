@@ -231,3 +231,13 @@ fetch("./data/games.json", { cache: "no-cache" })
   .catch(() => {
     $("#resultCount").textContent = "Không tải được danh sách game. Hãy thử tải lại trang.";
   });
+
+// Nút về đầu trang: trượt theo màn hình, hiện khi cuộn xuống
+(function backToTop() {
+  const btn = $("#backTop");
+  if (!btn) return;
+  const onScroll = () => btn.classList.toggle("show", window.scrollY > 420);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+})();
