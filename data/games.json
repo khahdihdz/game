@@ -30,8 +30,12 @@
       "platform": "Android",
       "requirement": "Android 5.1+ · arm64 + armv7",
       "screenshots": [
-        "https://play.laublog.cv/images/games/plants-vs-zombies-fusion/shot-1.svg",
-        "https://play.laublog.cv/images/games/plants-vs-zombies-fusion/shot-2.svg"
+        "https://play.laublog.cv/images/games/plants-vs-zombies-fusion/anh-chup-man-hinh-chinh.svg",
+        "https://play.laublog.cv/images/games/plants-vs-zombies-fusion/anh-chup-tin-cap-nhat.svg",
+        "https://play.laublog.cv/images/games/plants-vs-zombies-fusion/anh-chup-tu-dien-cay.svg",
+        "https://play.laublog.cv/images/games/plants-vs-zombies-fusion/anh-chup-tu-dien-zombie.svg",
+        "https://play.laublog.cv/images/games/plants-vs-zombies-fusion/anh-chup-cai-dat.svg",
+        "https://play.laublog.cv/images/games/plants-vs-zombies-fusion/anh-chup-doi-phat-trien-phim-tat.svg"
       ],
       "sha256": "65097b6ba34befa087f4e5afd08ca7f81435ba9f139a3eeda3d9c2ada39587ab",
       "size": "627 MB",
