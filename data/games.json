@@ -7,25 +7,25 @@
         "Việt hóa"
       ],
       "cover": "assets/images/plants-vs-zombies-fusion/cover.svg",
-      "description": "Plants vs Zombies: Fusion 4.2 đã việt hóa đầy đủ: ghép hai cây thành cây lai mới, giữ sân trước từng đợt zombie qua Phiêu lưu, Thử thách, Sinh tồn, Giải đố và Thời Không Song Song. Bản chỉ việt hóa, không kèm menu cheat/mod.",
+      "description": "Plants vs Zombies: Fusion 4.2 đã việt hóa đầy đủ: ghép hai cây thành cây lai mới, giữ sân trước từng đợt zombie qua Phiêu lưu, Thử thách, Sinh tồn, Giải đố và Thời Không Song Song. Bản VI v8 đồng bộ font chữ trong game về một họ Noto Sans đủ dấu, chữ nằm gọn trong khung. Chỉ việt hóa, không kèm menu cheat/mod.",
       "detailUrl": "https://play.laublog.cv/game/plants-vs-zombies-fusion",
       "downloads": [
         {
           "host": "Pixeldrain",
           "label": "Tải APK — Pixeldrain",
           "primary": true,
-          "url": "https://pixeldrain.com/u/PkhMdkdx"
+          "url": "https://pixeldrain.com/u/zUN71ZLo"
         }
       ],
       "featured": true,
       "features": [
-        "Việt hóa 11.760/11.760 chuỗi, font đủ dấu tiếng Việt",
+        "Việt hóa 11.760/11.760 chuỗi, font trong game đồng bộ một họ Noto Sans đủ dấu, chữ gọn trong khung",
         "74 ảnh giao diện có chữ vẽ sẵn đã vẽ lại tiếng Việt",
         "Ghép cây thành cây lai theo công thức, nhiều chế độ chơi",
         "Chỉ việt hóa, không kèm menu cheat/mod",
         "Cài đè bản việt hóa cũ cùng chữ ký để giữ dữ liệu chơi"
       ],
-      "fileName": "PvZRH-4.2-VI-v7.apk",
+      "fileName": "PvZRH-4.2-VI-v8.apk",
       "installNote": "Tải APK về máy, cho phép cài ứng dụng từ trình duyệt hoặc trình quản lý file, rồi mở file để cài. Bản việt hóa khác chữ ký với bản gốc tiếng Trung nên cần gỡ bản gốc trước khi cài (dữ liệu của bản Trung cũ có thể không tương thích); cài đè lên bản việt hóa cũ cùng chữ ký thì giữ được dữ liệu chơi.",
       "platform": "Android",
       "requirement": "Android 5.1+ · arm64 + armv7",
@@ -33,14 +33,14 @@
         "https://play.laublog.cv/images/games/plants-vs-zombies-fusion/shot-1.svg",
         "https://play.laublog.cv/images/games/plants-vs-zombies-fusion/shot-2.svg"
       ],
-      "sha256": "29210daab1733768302bb68f2b820d3e1aabd335c5c0615d0993a783663f4d2d",
+      "sha256": "65097b6ba34befa087f4e5afd08ca7f81435ba9f139a3eeda3d9c2ada39587ab",
       "size": "627 MB",
       "sizeBytes": 657353632,
       "slug": "plants-vs-zombies-fusion",
       "title": "Plants vs Zombies Fusion",
       "type": "download",
       "updatedAt": "2026-12-27",
-      "version": "4.2 · VI v7"
+      "version": "4.2 · VI v8"
     },
     {
       "categories": [
