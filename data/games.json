@@ -7,25 +7,25 @@
         "Việt hóa"
       ],
       "cover": "assets/images/plants-vs-zombies-fusion/cover.svg",
-      "description": "Plants vs Zombies: Fusion 4.2 đã việt hóa đầy đủ: ghép hai cây thành cây lai mới, giữ sân trước từng đợt zombie qua Phiêu lưu, Thử thách, Sinh tồn, Giải đố và Thời Không Song Song. Bản VI v8 đồng bộ font chữ trong game về một họ Noto Sans đủ dấu, chữ nằm gọn trong khung. Chỉ việt hóa, không kèm menu cheat/mod.",
+      "description": "Plants vs Zombies: Fusion 4.2 đã việt hóa đầy đủ: ghép hai cây thành cây lai mới, giữ sân trước từng đợt zombie qua Phiêu lưu, Thử thách, Sinh tồn, Giải đố và Thời Không Song Song. Bản VI v9 đồng bộ font chữ trong game về một họ Noto Sans đủ dấu và sửa các chỗ chữ tràn/cắt/chồng theo ảnh chụp thật (Từ điển Cây, màn Cài đặt, tab Từ điển Zombie), chữ nằm gọn trong khung. Chỉ việt hóa, không kèm menu cheat/mod.",
       "detailUrl": "https://play.laublog.cv/game/plants-vs-zombies-fusion",
       "downloads": [
         {
           "host": "Pixeldrain",
           "label": "Tải APK — Pixeldrain",
           "primary": true,
-          "url": "https://pixeldrain.com/u/zUN71ZLo"
+          "url": "https://pixeldrain.com/u/9AxvYuFN"
         }
       ],
       "featured": true,
       "features": [
-        "Việt hóa 11.760/11.760 chuỗi, font trong game đồng bộ một họ Noto Sans đủ dấu, chữ gọn trong khung",
+        "Việt hóa 11.760/11.760 chuỗi, font trong game đồng bộ một họ Noto Sans đủ dấu, v9 sửa chữ tràn/cắt/chồng, chữ gọn trong khung",
         "74 ảnh giao diện có chữ vẽ sẵn đã vẽ lại tiếng Việt",
         "Ghép cây thành cây lai theo công thức, nhiều chế độ chơi",
         "Chỉ việt hóa, không kèm menu cheat/mod",
         "Cài đè bản việt hóa cũ cùng chữ ký để giữ dữ liệu chơi"
       ],
-      "fileName": "PvZRH-4.2-VI-v8.apk",
+      "fileName": "PvZRH-4.2-VI-v9.apk",
       "installNote": "Tải APK về máy, cho phép cài ứng dụng từ trình duyệt hoặc trình quản lý file, rồi mở file để cài. Bản việt hóa khác chữ ký với bản gốc tiếng Trung nên cần gỡ bản gốc trước khi cài (dữ liệu của bản Trung cũ có thể không tương thích); cài đè lên bản việt hóa cũ cùng chữ ký thì giữ được dữ liệu chơi.",
       "platform": "Android",
       "requirement": "Android 5.1+ · arm64 + armv7",
@@ -37,14 +37,14 @@
         "https://play.laublog.cv/images/games/plants-vs-zombies-fusion/anh-chup-cai-dat.svg",
         "https://play.laublog.cv/images/games/plants-vs-zombies-fusion/anh-chup-doi-phat-trien-phim-tat.svg"
       ],
-      "sha256": "65097b6ba34befa087f4e5afd08ca7f81435ba9f139a3eeda3d9c2ada39587ab",
+      "sha256": "b361129d008cc1d7ca8b1b56e7d4e5694da4f7387ad466dcb80453f1251c658e",
       "size": "627 MB",
       "sizeBytes": 657353632,
       "slug": "plants-vs-zombies-fusion",
       "title": "Plants vs Zombies Fusion",
       "type": "download",
       "updatedAt": "2026-12-27",
-      "version": "4.2 · VI v8"
+      "version": "4.2 · VI v9"
     },
     {
       "categories": [
