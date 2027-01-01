@@ -1,6 +1,48 @@
 {
   "games": [
     {
+      "slug": "the-breeze-in-the-night",
+      "title": "The Breeze in the Night",
+      "platform": "Android",
+      "type": "download",
+      "categories": [
+        "18+",
+        "Việt hóa",
+        "Menu MOD",
+        "Gợi ý ★"
+      ],
+      "version": "0.2.1 · VI-MOD v2",
+      "size": "1,6 GB",
+      "sizeBytes": 1710506517,
+      "requirement": "Android 4.4+ · arm64/armv7/x86_64",
+      "updatedAt": "2027-01-01",
+      "featured": true,
+      "cover": "assets/images/the-breeze-in-the-night/cover.svg",
+      "screenshots": [
+        "https://play.laublog.cv/images/games/the-breeze-in-the-night/shot-1.svg",
+        "https://play.laublog.cv/images/games/the-breeze-in-the-night/shot-2.svg"
+      ],
+      "description": "Visual novel 18+ (Làn gió trong đêm) 0.2.1 đã việt hóa 1.919 chuỗi duy nhất và mặc định tiếng Việt, kèm menu MOD nhỏ kéo thả cùng gợi ý lựa chọn tốt nhất ★ cho 10 lựa chọn. Chỉ dành cho người chơi từ 18 tuổi trở lên.",
+      "features": [
+        "Việt hóa 1.919 chuỗi duy nhất / 2.046 lượt thay, mặc định tiếng Việt, font gốc đủ dấu kể cả dấu chồng",
+        "Menu MOD nhỏ kéo thả, không tự bật: mở thư viện cảnh, mở/hoàn thành nhiệm vụ, bật cờ sự kiện thân mật, qua buổi/ngày",
+        "Gợi ý lựa chọn tốt nhất ★ cho 10 lựa chọn, tắt/bật được trong menu MOD",
+        "Cài đè lên bản VI-MOD v1 cùng chữ ký để giữ dữ liệu chơi"
+      ],
+      "downloads": [
+        {
+          "label": "Tải APK — MediaFire",
+          "host": "MediaFire",
+          "url": "https://www.mediafire.com/file/e4e8ml5imfh2bzd/TheBreezeintheNight-0.2.1-VI-MOD-v2.apk/file",
+          "primary": true
+        }
+      ],
+      "fileName": "TheBreezeintheNight-0.2.1-VI-MOD-v2.apk",
+      "sha256": "3a01aed7d1f8735be7d7bdf2fa1a156a9604ba1ee4f6f2a8e5a8275f947e80bb",
+      "detailUrl": "https://play.laublog.cv/game/the-breeze-in-the-night",
+      "installNote": "Tải APK về máy, cho phép cài ứng dụng từ trình duyệt hoặc trình quản lý file, rồi mở file để cài. File nặng 1.710.506.517 byte (khoảng 1,6 GB), nên tải bằng Wi-Fi và kiểm tra SHA-256 sau khi tải. Bản VI-MOD khác chữ ký với bản gốc nên cần gỡ bản gốc trước khi cài (dữ liệu của bản gốc có thể mất); cài đè lên bản VI-MOD v1 thì giữ được dữ liệu chơi. Chỉ dành cho người chơi từ 18 tuổi trở lên."
+    },
+    {
       "categories": [
         "Chiến thuật",
         "Phòng thủ",
