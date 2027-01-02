@@ -135,7 +135,7 @@ function openDetail(g) {
     <img class="detail-cover" src="${esc(g.cover)}" alt="${esc(g.title)}">
     <div class="detail-inner">
       <span class="badge ${g.platform === "Web" ? "web" : ""}">${esc(g.platform)}</span>
-      <span class="badge free">Tải APK</span>
+      <span class="badge free">${(g.downloads || []).length ? "Tải APK" : "Link cập nhật sau"}</span>
       <h2 id="detailTitle">${esc(g.title)}</h2>
       <p class="desc">${esc(g.description)}</p>
       ${(g.screenshots || []).length ? `<div class="shots">${g.screenshots.map((s) => `<img src="${esc(s)}" alt="Ảnh chụp màn hình ${esc(g.title)}" loading="lazy">`).join("")}</div>` : ""}
