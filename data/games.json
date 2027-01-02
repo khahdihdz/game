@@ -1,6 +1,51 @@
 {
   "games": [
     {
+      "slug": "neighbours-back-from-hell",
+      "title": "Neighbours back From Hell",
+      "platform": "Android",
+      "type": "download",
+      "categories": [
+        "Giải đố",
+        "Phiêu lưu",
+        "Việt hóa"
+      ],
+      "version": "1.6.1 · VI-v3",
+      "size": "1,25 GB",
+      "sizeBytes": 1338573162,
+      "requirement": "Android 7.0+ · arm64",
+      "updatedAt": "2027-01-02",
+      "featured": true,
+      "cover": "assets/images/neighbours-back-from-hell/cover.svg",
+      "screenshots": [
+        "https://play.laublog.cv/images/games/neighbours-back-from-hell/shot-1.svg",
+        "https://play.laublog.cv/images/games/neighbours-back-from-hell/shot-2.svg",
+        "https://play.laublog.cv/images/games/neighbours-back-from-hell/shot-3.svg",
+        "https://play.laublog.cv/images/games/neighbours-back-from-hell/shot-4.svg"
+      ],
+      "description": "Game nghịch ông hàng xóm Neighbours back From Hell 1.6.1 đã việt hóa đầy đủ (VI-v3): lẻn vào nhà, bày trò nghịch theo từng mùa/màn và chuồn trước khi bị tóm. Bản việt hóa thuần, không kèm menu MOD.",
+      "features": [
+        "Việt hóa đầy đủ giao diện, hướng dẫn và mô tả màn chơi (2.627 mục Language.en, gồm 28 đoạn briefing đã sửa sót)",
+        "Font trong game đã patch đủ dấu tiếng Việt kể cả dấu chồng (17 font asset, thiếu 0/146 chữ Việt)",
+        "Toast credit hiện một lần lúc vào game và watermark nhỏ góc dưới trái tự ẩn sau khoảng 10 giây, không che nội dung chơi",
+        "Bản việt hóa thuần, không kèm menu MOD; chơi như bản gốc 1.6.1",
+        "APK một file khoảng 1,25 GB, Android 7.0+ (arm64), tải từ MediaFire",
+        "Cài đè lên bản việt hóa cũ cùng chữ ký để giữ save; bản gốc/bản khác chữ ký cần gỡ trước (có thể mất save cũ)"
+      ],
+      "downloads": [
+        {
+          "label": "Tải APK — MediaFire",
+          "host": "MediaFire",
+          "url": "https://www.mediafire.com/file/auujctlft49zrwx/Neighbours-back-From-Hell-1.6.1-VI-v3.apk/file",
+          "primary": true
+        }
+      ],
+      "fileName": "Neighbours-back-From-Hell-1.6.1-VI-v3.apk",
+      "sha256": "6cd26df3de3494c08f3a40b3b7cf33cafccfe4050b28a09235becb5ae11b1707",
+      "detailUrl": "https://play.laublog.cv/game/neighbours-back-from-hell",
+      "installNote": "Tải APK khoảng 1,25 GB từ MediaFire bằng Wi-Fi, cho phép cài ứng dụng từ trình duyệt hoặc trình quản lý file, rồi mở file để cài và kiểm tra SHA-256 sau khi tải. Yêu cầu Android 7.0 trở lên (arm64). Cài đè lên bản việt hóa cũ cùng chữ ký để giữ save; bản gốc/bản khác chữ ký cần gỡ trước và dữ liệu lưu cũ có thể mất. Nếu mở game thấy ngôn ngữ khác, vào tùy chọn ngôn ngữ và chọn Tiếng Việt."
+    },
+    {
       "slug": "norikas-case",
       "title": "Norika's Case",
       "platform": "Android",
@@ -45,46 +90,6 @@
       "sha256": "899288bba816958caef9fb00de51a8aa53fd547007172d50503114af67c98087",
       "detailUrl": "https://play.laublog.cv/game/norikas-case",
       "installNote": "Tải APK về máy, cho phép cài ứng dụng từ trình duyệt hoặc trình quản lý file, rồi mở file để cài. File nặng 1.370.907.937 byte (khoảng 1,3 GB), nên tải bằng Wi-Fi và kiểm tra SHA-256 sau khi tải. Cài đè lên bản VI-MOD v1 cùng chữ ký thì giữ được dữ liệu chơi; bản VI-MOD khác chữ ký với bản gốc nên cần gỡ bản gốc trước khi cài (dữ liệu của bản gốc có thể mất). Bản v2 sửa lỗi chữ nhòe trong bong bóng chat điện thoại. Chỉ dành cho người chơi từ 18 tuổi trở lên."
-    },
-    {
-      "slug": "neighbours-back-from-hell",
-      "title": "Neighbours back From Hell",
-      "platform": "Android",
-      "type": "download",
-      "categories": [
-        "Giải đố",
-        "Phiêu lưu",
-        "Việt hóa",
-        "Menu MOD"
-      ],
-      "version": "1.4 · VI-MOD",
-      "size": "1,5 GB",
-      "sizeBytes": 1644784566,
-      "requirement": "Android 6.0+ · arm64 + armv7",
-      "updatedAt": "2027-01-02",
-      "featured": false,
-      "cover": "assets/images/neighbours-back-from-hell/cover.svg",
-      "screenshots": [
-        "https://play.laublog.cv/images/games/neighbours-back-from-hell/shot-1.svg",
-        "https://play.laublog.cv/images/games/neighbours-back-from-hell/shot-2.svg",
-        "https://play.laublog.cv/images/games/neighbours-back-from-hell/shot-3.svg",
-        "https://play.laublog.cv/images/games/neighbours-back-from-hell/shot-4.svg"
-      ],
-      "description": "Game nghịch ông hàng xóm Neighbours back From Hell 1.4 đã việt hóa đầy đủ, kèm menu MOD nút bo tròn kéo thả: lẻn vào nhà, bày trò nghịch theo từng mùa/màn và chuồn trước khi bị tóm. Link tải cập nhật sau.",
-      "features": [
-        "Việt hóa 1.608/1.608 chuỗi duy nhất (2.635 key), chọn Tiếng Việt trong tùy chọn ngôn ngữ nếu game đang ở ngôn ngữ khác",
-        "Font trong game đã patch đủ dấu tiếng Việt kể cả dấu chồng, kiểm chứng 146 chữ Việt thiếu 0",
-        "Menu MOD nút bo tròn bán trong suốt, kéo thả được, không tự bật: mở khóa mọi mùa/màn, xu tối đa, mạng đầy 3",
-        "Menu MOD còn có cơn giận luôn 0, trò nghịch + điểm thưởng tối đa và kiểm tra trạng thái",
-        "APK một file khoảng 1,5 GB đã gồm dữ liệu OBB bên trong, không phải tải thêm gói dữ liệu riêng",
-        "Link tải cập nhật sau; bản việt hóa khác chữ ký bản gốc nên cần gỡ bản cũ trước khi cài (có thể mất save cũ)"
-      ],
-      "downloads": [],
-      "fileName": "Neighbours-back-From-Hell-1.4-VI-MOD.apk",
-      "sha256": "3cbed905d24e699cd15697b6924600d358ac7f374feb83a01ac80e1d61aeeebb",
-      "detailUrl": "https://play.laublog.cv/game/neighbours-back-from-hell",
-      "installNote": "Link tải cập nhật sau. Khi có link, tải APK một file khoảng 1,5 GB (đã gồm dữ liệu OBB bên trong) bằng Wi-Fi, cho phép cài ứng dụng từ trình duyệt hoặc trình quản lý file, rồi mở file để cài và kiểm tra SHA-256 sau khi tải. Bản việt hóa khác chữ ký với bản gốc/bản khác chữ ký nên cần gỡ bản cũ trước khi cài, dữ liệu lưu cũ có thể mất. Nếu mở game thấy ngôn ngữ khác, vào tùy chọn ngôn ngữ và chọn Tiếng Việt.",
-      "hidden": true
     },
     {
       "slug": "the-breeze-in-the-night",
