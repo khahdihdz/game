@@ -9,6 +9,7 @@ let activeFilter = "Tất cả";
 let currentPage = 1;
 const PAGE_SIZE = 6;
 
+const isAdult = (g) => (g.categories || []).includes("18+");
 function primaryDownload(g) { return (g.downloads || []).find((d) => d.primary) || (g.downloads || [])[0]; }
 function actionLabel() { return "⬇ Tải game"; }
 
@@ -26,7 +27,7 @@ function renderStats() {
     $("#heroCard").innerHTML = `
       <img src="${esc(feat.cover)}" alt="${esc(feat.title)}" loading="eager">
       <div class="hc-body">
-        <span class="badge new-badge">★ Bài mới nhất</span> <span class="badge">${esc(feat.platform)} · ${esc(feat.version)}</span>
+        <span class="badge new-badge">★ Bài mới nhất</span>${isAdult(feat) ? ' <span class="badge adult-badge">18+</span>' : ""} <span class="badge">${esc(feat.platform)} · ${esc(feat.version)}</span>
         <h3>${esc(feat.title)}</h3>
         <p>${esc(feat.description)}</p>
       </div>`;
@@ -68,7 +69,7 @@ function cardHtml(g) {
   return `<article class="card">
     <a class="cover" href="#game/${esc(g.slug)}">
       <img src="${esc(g.cover)}" alt="${esc(g.title)}" loading="lazy">
-      <span class="badge">${esc(g.platform)}</span>${newest && g.slug === newest.slug ? '<span class="badge new-badge cover-new">★ Mới nhất</span>' : ""}
+      <span class="badge">${esc(g.platform)}</span>${newest && g.slug === newest.slug ? '<span class="badge new-badge cover-new">★ Mới nhất</span>' : ""}${isAdult(g) ? '<span class="adult-mark" aria-label="Chỉ dành cho người từ 18 tuổi">18+</span>' : ""}
     </a>
     <div class="card-body">
       <h3><a href="#game/${esc(g.slug)}">${esc(g.title)}</a></h3>

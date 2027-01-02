@@ -210,3 +210,7 @@ footer a{color:#fda4af}
 .back-top.show{opacity:1;transform:translateY(0);pointer-events:auto}
 .back-top[hidden]{display:block}
 .back-top:active{transform:scale(.94)}
+
+/* Mác 18+ cho tựa game 18+ */
+.adult-badge{background:#dc2626;color:#fff;border-color:#f87171;font-weight:900}
+.adult-mark{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:#dc2626;color:#fff;border:3px solid #fff;display:grid;place-items:center;font-weight:900;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.5);z-index:2}
