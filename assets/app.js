@@ -76,7 +76,7 @@ function cardHtml(g) {
       <p class="desc">${esc(g.description)}</p>
       <div class="tags">${tags.map((c) => `<span class="tag">${esc(c)}</span>`).join("")}${moreTags > 0 ? `<span class="tag">+${moreTags}</span>` : ""}</div>
       <div class="card-actions">
-        ${dl ? `<a class="dl-btn" href="${esc(dl.url)}" target="_blank" rel="noopener">${actionLabel()}</a>` : ""}
+        ${dl ? `<a class="dl-btn" href="${esc(dl.url)}" target="_blank" rel="noopener">${actionLabel()}</a>` : `<span class="dl-btn" aria-disabled="true" style="opacity:.65">Link cập nhật sau</span>`}
         <a class="more-btn" href="#game/${esc(g.slug)}">Chi tiết</a>
       </div>
     </div>
@@ -149,7 +149,7 @@ function openDetail(g) {
       ${(g.features || []).length ? `<h3>Tính năng nổi bật</h3><ul class="features">${g.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
       <div class="download-box">
         <h3>Link tải game</h3>
-        <div class="download-list">${downloads}</div>
+        <div class="download-list">${downloads || `<p class="desc" style="margin:0">Link tải cập nhật sau — bài đăng đã lên kèm ảnh màn hình, link APK sẽ bổ sung ngay tại đây khi sẵn sàng.</p>`}</div>
         ${g.fileName ? `<p class="file-line">File: <code>${esc(g.fileName)}</code>${g.sizeBytes ? ` · ${Number(g.sizeBytes).toLocaleString("vi-VN")} byte` : ""}</p>` : ""}
         ${g.sha256 ? `<p class="file-line">SHA-256: <code>${esc(g.sha256)}</code><button type="button" class="copy-btn" id="copySha">Sao chép</button></p>` : ""}
       </div>

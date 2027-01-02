@@ -1,6 +1,45 @@
 {
   "games": [
     {
+      "slug": "neighbours-back-from-hell",
+      "title": "Neighbours back From Hell",
+      "platform": "Android",
+      "type": "download",
+      "categories": [
+        "Giải đố",
+        "Phiêu lưu",
+        "Việt hóa",
+        "Menu MOD"
+      ],
+      "version": "1.4 · VI-MOD",
+      "size": "1,5 GB",
+      "sizeBytes": 1644784566,
+      "requirement": "Android 6.0+ · arm64 + armv7",
+      "updatedAt": "2027-01-02",
+      "featured": true,
+      "cover": "assets/images/neighbours-back-from-hell/cover.svg",
+      "screenshots": [
+        "https://play.laublog.cv/images/games/neighbours-back-from-hell/shot-1.svg",
+        "https://play.laublog.cv/images/games/neighbours-back-from-hell/shot-2.svg",
+        "https://play.laublog.cv/images/games/neighbours-back-from-hell/shot-3.svg",
+        "https://play.laublog.cv/images/games/neighbours-back-from-hell/shot-4.svg"
+      ],
+      "description": "Game nghịch ông hàng xóm Neighbours back From Hell 1.4 đã việt hóa đầy đủ, kèm menu MOD nút bo tròn kéo thả: lẻn vào nhà, bày trò nghịch theo từng mùa/màn và chuồn trước khi bị tóm. Link tải cập nhật sau.",
+      "features": [
+        "Việt hóa 1.608/1.608 chuỗi duy nhất (2.635 key), chọn Tiếng Việt trong tùy chọn ngôn ngữ nếu game đang ở ngôn ngữ khác",
+        "Font trong game đã patch đủ dấu tiếng Việt kể cả dấu chồng, kiểm chứng 146 chữ Việt thiếu 0",
+        "Menu MOD nút bo tròn bán trong suốt, kéo thả được, không tự bật: mở khóa mọi mùa/màn, xu tối đa, mạng đầy 3",
+        "Menu MOD còn có cơn giận luôn 0, trò nghịch + điểm thưởng tối đa và kiểm tra trạng thái",
+        "APK một file khoảng 1,5 GB đã gồm dữ liệu OBB bên trong, không phải tải thêm gói dữ liệu riêng",
+        "Link tải cập nhật sau; bản việt hóa khác chữ ký bản gốc nên cần gỡ bản cũ trước khi cài (có thể mất save cũ)"
+      ],
+      "downloads": [],
+      "fileName": "Neighbours-back-From-Hell-1.4-VI-MOD.apk",
+      "sha256": "3cbed905d24e699cd15697b6924600d358ac7f374feb83a01ac80e1d61aeeebb",
+      "detailUrl": "https://play.laublog.cv/game/neighbours-back-from-hell",
+      "installNote": "Link tải cập nhật sau. Khi có link, tải APK một file khoảng 1,5 GB (đã gồm dữ liệu OBB bên trong) bằng Wi-Fi, cho phép cài ứng dụng từ trình duyệt hoặc trình quản lý file, rồi mở file để cài và kiểm tra SHA-256 sau khi tải. Bản việt hóa khác chữ ký với bản gốc/bản khác chữ ký nên cần gỡ bản cũ trước khi cài, dữ liệu lưu cũ có thể mất. Nếu mở game thấy ngôn ngữ khác, vào tùy chọn ngôn ngữ và chọn Tiếng Việt."
+    },
+    {
       "slug": "the-breeze-in-the-night",
       "title": "The Breeze in the Night",
       "platform": "Android",
