@@ -226,7 +226,7 @@ window.addEventListener("hashchange", route);
 fetch("./data/games.json", { cache: "no-cache" })
   .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then((data) => {
-    games = data.games || [];
+    games = (data.games || []).filter((g) => !g.hidden);
     renderStats(); renderChips(); renderGrid(); route();
   })
   .catch(() => {

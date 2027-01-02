@@ -62,7 +62,7 @@
       "sizeBytes": 1644784566,
       "requirement": "Android 6.0+ · arm64 + armv7",
       "updatedAt": "2027-01-02",
-      "featured": true,
+      "featured": false,
       "cover": "assets/images/neighbours-back-from-hell/cover.svg",
       "screenshots": [
         "https://play.laublog.cv/images/games/neighbours-back-from-hell/shot-1.svg",
@@ -83,7 +83,8 @@
       "fileName": "Neighbours-back-From-Hell-1.4-VI-MOD.apk",
       "sha256": "3cbed905d24e699cd15697b6924600d358ac7f374feb83a01ac80e1d61aeeebb",
       "detailUrl": "https://play.laublog.cv/game/neighbours-back-from-hell",
-      "installNote": "Link tải cập nhật sau. Khi có link, tải APK một file khoảng 1,5 GB (đã gồm dữ liệu OBB bên trong) bằng Wi-Fi, cho phép cài ứng dụng từ trình duyệt hoặc trình quản lý file, rồi mở file để cài và kiểm tra SHA-256 sau khi tải. Bản việt hóa khác chữ ký với bản gốc/bản khác chữ ký nên cần gỡ bản cũ trước khi cài, dữ liệu lưu cũ có thể mất. Nếu mở game thấy ngôn ngữ khác, vào tùy chọn ngôn ngữ và chọn Tiếng Việt."
+      "installNote": "Link tải cập nhật sau. Khi có link, tải APK một file khoảng 1,5 GB (đã gồm dữ liệu OBB bên trong) bằng Wi-Fi, cho phép cài ứng dụng từ trình duyệt hoặc trình quản lý file, rồi mở file để cài và kiểm tra SHA-256 sau khi tải. Bản việt hóa khác chữ ký với bản gốc/bản khác chữ ký nên cần gỡ bản cũ trước khi cài, dữ liệu lưu cũ có thể mất. Nếu mở game thấy ngôn ngữ khác, vào tùy chọn ngôn ngữ và chọn Tiếng Việt.",
+      "hidden": true
     },
     {
       "slug": "the-breeze-in-the-night",
